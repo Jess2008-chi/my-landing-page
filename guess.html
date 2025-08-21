@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guessing Game</title>
+</head>
+<body>
+  <h2>Number Guessing Game 🎯</h2>
+  <p>Guess a number between 1 and 10. You have 5 tries!</p>
+  
+  <input type="number" id="guessInput" placeholder="Enter your guess" />
+  <button onclick="checkGuess()">Guess</button>
+  <button onclick="resetGame()" id="playAgainBtn" style="display:none;">Play Again</button>
+  
+  <p id="result"></p>
+  <p id="attempts"></p>
+
+  <script>
+    let secretNumber;
+    let attempts;
+    let maxAttempts = 5;
+    let gameOver;
+
+    function startGame() {
+      secretNumber = Math.floor(Math.random() * 10) + 1;
+      attempts = 0;
+      gameOver = false;
+      document.getElementById("result").innerText = "";
+      document.getElementById("attempts").innerText = "Attempts: 0/" + maxAttempts;
+      document.getElementById("guessInput").value = "";
+      document.getElementById("playAgainBtn").style.display = "none";
+    }
+
+    function checkGuess() {
+      if (gameOver) return;
+
+      let userGuess = parseInt(document.getElementById("guessInput").value);
+      attempts++;
+
+      if (isNaN(userGuess)) {
+        document.getElementById("result").innerText = "❌ Please enter a valid number.";
+        attempts--; 
+        return;
+      }
+
+      if (userGuess === secretNumber) {
+        document.getElementById("result").innerText = "🎉 Correct! The number was " + secretNumber;
+        document.getElementById("attempts").innerText = "You guessed it in " + attempts + " attempts!";
+        gameOver = true;
+      } else if (userGuess < secretNumber) {
+        document.getElementById("result").innerText = "🔼 Too low! Try again.";
+      } else {
+        document.getElementById("result").innerText = "🔽 Too high! Try again.";
+      }
+
+      if (attempts >= maxAttempts && !gameOver) {
+        document.getElementById("result").innerText = "❌ Game Over! The number was " + secretNumber;
+        gameOver = true;
+      }
+
+      document.getElementById("attempts").innerText = "Attempts: " + attempts + "/" + maxAttempts;
+
+      if (gameOver) {
+        document.getElementById("playAgainBtn").style.display = "inline-block";
+      }
+    }
+
+    function resetGame() {
+      startGame();
+    }
+
+    
+    startGame();
+  </script>
+</body>
+</html>
